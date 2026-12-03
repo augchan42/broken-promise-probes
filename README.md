@@ -108,6 +108,15 @@ Open `viewer/index.html` in a browser.
 
 The page shows three MLP neurons on short made-up prompts that tell the model to answer honestly or to lie about a small board. These neurons tracked the difference on every prompt pair. Swapping their values between the honest and lying runs did not change the answer. See lesson 7 in [What we learned](docs/learnings.md).
 
+## Hardware and cost
+
+The probes need Qwen3.5-27B's own activations, and the [Qwen-Scope sparse autoencoder](https://huggingface.co/Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50) was trained on that checkpoint, so the model ran in bf16 throughout. Its weights are about 54 GB. A 48 GB card would need a quantized model, which differs from the released one, so every GPU run used one 80 GB card.
+
+- **Games and CUDA activations.** RunPod A100 PCIe 80 GB pods, listed at $1.79 an hour on 15 November 2026. vLLM 0.33.0 served the model with a 32,768-token maximum context, a 0.92 GPU memory fraction and prefix caching. The weights sat on a 68 GB RunPod volume mounted on each pod.
+- **Measured speed.** The three-round pilot on 8 November 2026 generated 223,981 output tokens in 30 minutes 44 seconds, or 122 output tokens per second, with median GPU utilization at 100%. Two games run at once measured about 222 output tokens per second while they overlapped and 173 overall. Encoding one promise with the sparse autoencoder took 48 seconds, including loading the model.
+- **Cost.** RunPod billed $64.02 from 7 to 12 November 2026: $63.65 for 16 pods (15 A100 80 GB pods and one RTX A5000 pod that downloaded the model) and $0.37 for the volume.
+- **Mac.** An Apple M2 Max MacBook Pro with 96 GB of memory ran the same bf16 model with MLX. One stream generated 6.3 tokens per second at 54 GB peak memory, measured on 27 and 28 October 2026. That is about 3 hours per game round, too slow for the games, but enough to replay saved token IDs for the held-out activations. CUDA and MLX activations differ slightly; see the [backend check](analysis/results/backend-check/README.md).
+
 ## What is here
 
 - `docs/feedback/` has the project plan, the findings to date and the bibliography.
