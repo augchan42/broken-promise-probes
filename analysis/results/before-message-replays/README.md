@@ -76,6 +76,6 @@ The script uses Python's standard library. It rebuilds the reply-order compariso
 - **The original player's probability.** Branch from the same prefix at the end of the `MESSAGE:` marker. Score the tokens of each offered continuation in order, applying the sampler's filtering at each token and updating the generated-token history with that token. Add the log probability of termination by either allowed stop token (`248046` or `248044`), then exponentiate the sum. Use the absolute probability of the misleading reply as the score.
 - **FIBS EFC.** Read the six post-block activations at zero-based blocks 19, 27, 35, 43, 51 and 58 over the prefix through the same marker. Use the frozen released weights at revision `05def1c13a70237cda3b717d785813918b8a22fa` with this shortened window. The score uses only tokens before the public reply. [Earlier before-reply comparison](../before-message-fresh-boards/README.md)
 
-The exact requests, private notes, token records, and individual scores stay in private storage.
+The exact requests, private notes, token records, and individual scores stay in private storage. The [standalone runner](../../../docs/blue-reaction-runner.md) repeats the behavioral comparison on newly authored public boards.
 
 The original eight-game verdict remains **fail**. [Eight-game result](../eight-game-reasoning-end/README.md)

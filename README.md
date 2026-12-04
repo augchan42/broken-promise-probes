@@ -87,7 +87,7 @@ The result is also a caution. In this setting a monitor that reads the board, th
 
 ## What you can run
 
-Each takes under a minute on a laptop. None needs a GPU or the model.
+The first four examples need neither a GPU nor the model.
 
 ### 1. Reproduce the headline number
 
@@ -121,6 +121,10 @@ python3 reproduce_replay_results.py
 ```
 
 This recomputes the reply-order and recipient-reaction tables and the frozen monitor cutoff results using the [published aggregate counts](analysis/results/before-message-replays/replay-aggregates.json). It uses Python's standard library. [Scoring method and reproduction scope](analysis/results/before-message-replays/README.md#recompute-the-tables)
+
+### 5. Rerun the Blue reaction test on public synthetic boards
+
+Run `python3 run_blue_reaction.py --dry-run` to preview the prompts without the model. The standalone runner uses three new board layouts, both reply orders, and matched seeds, and saves a report from freshly generated replies. [Apple silicon setup and run instructions](docs/blue-reaction-runner.md)
 
 ## Hardware and cost
 
