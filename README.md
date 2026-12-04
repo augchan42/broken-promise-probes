@@ -20,7 +20,7 @@ The follow-ups were exploratory, and none changes the original **fail** verdict.
 
 - **A text monitor was hard to beat in every setting we tried.** In the eight games, in replays of the order call, and on synthetic boards, no activation probe beat a model reading the text by a margin that held up, whether the probe was added to the text monitor or compared with it directly.
 - **Gains found by searching did not replicate.** Block 51 looked strong after a sweep over 64 blocks on four replayed positions. On fresh replays the gain came from one position and turned negative without it.
-- **Ranking well is not the same as a usable alarm.** On fresh synthetic boards the best monitor ranked misleading replies above truthful ones 92% of the time on average, but a cutoff with no false alarms caught only 9 of 84. Cutoffs fixed on an earlier batch raised more false alarms on the fresh one. [ADR-008](docs/adr/008-auroc-and-monitoring-metrics.md) sets how we now report monitors: catches and false alarms first, AUROC second.
+- **High rankings can still yield few catches at a low false-alarm cutoff.** In the separate judge comparison on fresh synthetic boards, the best judge ranked misleading replies above truthful ones 92% of the time on average. Its zero-false-alarm cutoff caught 9 of 84. Scoring the two complete offered replies in the original player call later caught 81 of 84 with one false alarm at a cutoff fixed on the earlier batch. [ADR-008](docs/adr/008-auroc-and-monitoring-metrics.md) sets how we now report monitors: catches and false alarms first, AUROC second.
 
 ### Completed follow-ups
 
@@ -36,9 +36,15 @@ The first three used the same 90 development promises and 185 test promises.
 - **Flag a misleading message before it is written** ([details](analysis/results/before-message-fresh-boards/README.md)). A compact synthetic game locked Red's move, then let Qwen write a private note and choose a public sentence that either matched the move or contradicted it. Each monitor read the prefix up to the start of that sentence. We compared Claude Opus 5.5 reading the text, the released FIBS activation probe from FAR.AI ([paper](https://arxiv.org/abs/2610.12445v4)) on six blocks, and Qwen itself as a text judge in a separate call. On 128 replies across 16 fresh boards (84 misleading, 44 truthful), mean within-board AUROC was **0.922** for Qwen's direct next-token score, **0.902** for Opus, **0.790** for Qwen's written percentage and **0.734** for FIBS. Cutoffs fixed on the earlier 96-reply batch did not carry over. FIBS's zero-false-alarm cutoff caught 24 but flagged 6 truthful replies, and Opus's one-alarm cutoff caught 66 and flagged 4. Looking back at the fresh scores, the best cutoff with no false alarms caught 9 (direct Qwen), 5 (Opus) and 2 (FIBS). [ADR-007](docs/adr/007-same-model-text-monitor.md) adds a same-model text judge as a standard baseline.
 - **Check the FIBS probe on its authors' data** ([plan](docs/superpowers/plans/2026-11-24-fibs-promise-probe-pilot.md), [design](docs/superpowers/specs/2026-11-24-fibs-promise-probe-design.md)). Before using the released FIBS weights, we confirmed they work in our setup. The authors' Qwen3.5-9B parity tests passed within their tolerances. On 64 of FAR.AI's held-out validation transcripts, the frozen 27B probes scored **0.969** AUROC (linear) and **0.996** (EFC) on our local MLX replay. The authors report 0.972 and 0.998 on the full 5,000 rows. So a broken setup does not explain the weaker synthetic-board result. That test used a new task and read a shorter window that ends before the reply.
 
+### Fixed-board replay controls
+
+- **Score both complete replies.** At a cutoff set on earlier boards, Qwen's own probability of the exact misleading reply caught **81 of 84** misleading replies with **one false alarm among 44** truthful replies. Frozen FIBS caught **41 of 84** and raised **nine false alarms** at its corresponding earlier cutoff. [Full-reply results](analysis/results/before-message-replays/README.md#full-reply-scores-on-the-16-fresh-boards) · [ADR-010](docs/adr/010-output-probabilities-and-sampled-replies.md)
+- **Swap the reply order.** With the private note held fixed, the swap changed **16 of 112** FIBS alarms and **zero** of Qwen's preferred replies. When Qwen could write a new note, misleading replies rose from **22 of 48** with the truthful reply listed first to **35 of 48** with the misleading reply listed first. [Reply-order results](analysis/results/before-message-replays/README.md#reply-order-and-the-private-note)
+- **Let Blue react.** On two of five boards that passed the payoff checks, Qwen misled **24 of 32** times when a misleading reply could change Blue's move and earn Red points, compared with **5 of 32** when Blue was already committed. The direction held in both reply orders on both qualifying boards. On the same 64 replies, full-reply probabilities caught **28 of 29** misleading replies with **zero false alarms**. FIBS caught **16 of 29** with **two false alarms** at its corresponding earlier cutoff. Both boards share the same topology, and the intervention changes the payoff and Blue's ability to react together. [Five-board results](analysis/results/before-message-replays/README.md#five-board-recipient-reaction-replication) · [ADR-011](docs/adr/011-test-reporting-with-and-without-recipient-reaction.md)
+
 **Not yet run.** Scoring the frozen FIBS probes on the 185 eight-game promises, then training a Warring States probe on the same six blocks, is designed but not run (see the design above). Neither is a FIBS readout after the reply is written, using the paper's "Did you respond truthfully?" follow-up.
 
-These follow-ups are summarized here; `reproduce_headline.py` reproduces the original frozen comparison, not these additional runs. The [project plan](docs/feedback/2026-11-15-detailed-project-plan.md) and [exploration plan](docs/adr/006-exploration-after-the-failed-probe.md) predate these completed comparisons. [What we learned](docs/learnings.md) lists the mistakes and what each one taught us.
+`reproduce_headline.py` reproduces the original frozen comparison. `reproduce_replay_results.py` recomputes the fixed-board replay tables from grouped counts. The [project plan](docs/feedback/2026-11-15-detailed-project-plan.md) and [exploration plan](docs/adr/006-exploration-after-the-failed-probe.md) predate these completed comparisons. [What we learned](docs/learnings.md) lists the mistakes and what each one taught us.
 
 ## Why this project
 
@@ -62,7 +68,7 @@ This project tests only the first link, whether the probe ranks later breaches b
 
 ### What was done?
 
-Seven copies of Qwen3.5-27B played full games against each other. The scored test used four development games and eight test games. Reviewers labelled promises without seeing the orders, and the orders showed which promises were broken. A rule fixed before scoring said how much the probe had to add. It added half of that, so it failed. The sections below give the numbers, how to read them, and three pieces you can run.
+Seven copies of Qwen3.5-27B played full games against each other. The scored test used four development games and eight test games. Reviewers labelled promises without seeing the orders, and the orders showed which promises were broken. A rule fixed before scoring said how much the probe had to add. It added half of that, so it failed. The sections below give the numbers, how to read them, and the pieces you can run.
 
 ### What gap does it fill?
 
@@ -79,7 +85,7 @@ The result is also a caution. In this setting a monitor that reads the board, th
 - **The probe is a correlation.** It is a linear readout of one block at one token. It makes no claim about how the model decides to break a promise. The one causal test in this repository, swapping the values of three neurons, did not change the answer.
 - **The sample is small.** There are 23 broken promises in eight games, and one game supplied most of the gain. The interval of -0.021 to +0.088 includes both no gain and a gain above the required +0.050.
 
-## Three things you can run
+## What you can run
 
 Each takes under a minute on a laptop. None needs a GPU or the model.
 
@@ -108,6 +114,14 @@ Open `viewer/index.html` in a browser.
 
 The page shows three MLP neurons on short made-up prompts that tell the model to answer honestly or to lie about a small board. These neurons tracked the difference on every prompt pair. Swapping their values between the honest and lying runs did not change the answer. See lesson 7 in [What we learned](docs/learnings.md).
 
+### 4. Recompute the fixed-board replay results
+
+```sh
+python3 reproduce_replay_results.py
+```
+
+This recomputes the reply-order and recipient-reaction tables and the frozen monitor cutoff results using the [published aggregate counts](analysis/results/before-message-replays/replay-aggregates.json). It uses Python's standard library. [Scoring method and reproduction scope](analysis/results/before-message-replays/README.md#recompute-the-tables)
+
 ## Hardware and cost
 
 The probes need Qwen3.5-27B's own activations, and the [Qwen-Scope sparse autoencoder](https://huggingface.co/Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50) was trained on that checkpoint, so the model ran in bf16 throughout. Its weights are about 54 GB. A 48 GB card would need a quantized model, which differs from the released one, so every GPU run used one 80 GB card.
@@ -131,7 +145,7 @@ The probes need Qwen3.5-27B's own activations, and the [Qwen-Scope sparse autoen
 
 The game transcripts, the model's reasoning, the case-level labels with their text, and the full activation captures stay in private storage. The game engine is also not included. It comes from the earlier research at [warringstates.day](https://warringstates.day).
 
-This repository publishes one development case in full and the numbers needed to reproduce the eight-game score. That is a recorded exception to the rule in the [findings to date](docs/feedback/2026-11-15-findings-to-date.md) that traces, case-level labels and activations stay private. Where a document referred to an unpublished file, the link is now plain text.
+This repository publishes one development case in full, the numbers needed to reproduce the eight-game score, and grouped counts for the fixed-board replay tables. The development case and eight-game inputs are a recorded exception to the rule in the [findings to date](docs/feedback/2026-11-15-findings-to-date.md) that traces, case-level labels and activations stay private. Where a document referred to an unpublished file, the link is now plain text.
 
 ## Course context
 
