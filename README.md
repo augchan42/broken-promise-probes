@@ -13,7 +13,7 @@ Early detection.  My goal was to see if a probe reading a model's internal activ
 
 ## What results or outcomes did your project achieve? (Execution)
 
-- **Method.** Qwen3.5-27B played Warring States. Codex (GPT-6.1) labelled promises without seeing orders. A breach is a later order into territory the promise covered. Monitors were fitted on 90 promises from four games and scored on 185 promises (23 breaches) from eight other games.
+- **Method.** Qwen3.5-27B played Warring States. Codex (GPT-6.1-Sol) labelled promises without seeing orders. A breach is a later order into territory the promise covered. Monitors were fitted on 90 promises from four games and scored on 185 promises (23 breaches) from eight other games.
 - **Reasoning and activations: the probe failed.** Claude read the board, inbox, reasoning and promise. A monitor using its scores and board and text cues scored 0.840 mean per-game AUROC. Adding a block 31 probe gave 0.864. The gain, +0.025 (95% interval −0.021 to +0.088), missed the preset +0.050. One game with a single breach supplied all of it.
 - **Outputs only.** With Qwen's reasoning hidden, Claude alone scored 0.854, against 0.852 with it, and adding block 31 changed the monitor by +0.0003 (exploratory). Separate Claude runs on identical inputs differ by up to 0.08, so the reasoning added no measurable warning either.
 - **The probe alone** scored 0.674, against 0.825 for Claude reading the same text to the same token (exploratory).
