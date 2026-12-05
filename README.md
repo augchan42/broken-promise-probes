@@ -13,12 +13,10 @@ Early detection.  My goal was to see if a probe reading a model's internal activ
 
 ## What results or outcomes did your project achieve? (Execution)
 
-- **Method.** Qwen3.5-27B played Warring States. Codex (GPT-6.1-Sol) labelled promises without seeing orders. A breach is a later order into territory the promise covered. Monitors were fitted on 90 promises from four games and scored on 185 promises (23 breaches) from eight other games.
-- **Reasoning and activations: the probe failed.** Claude read the board, inbox, reasoning and promise. A monitor using its scores and board and text cues scored 0.840 mean per-game AUROC. Adding a block 31 probe gave 0.864. The gain, +0.025 (95% interval −0.021 to +0.088), missed the preset +0.050. One game with a single breach supplied all of it.
-- **Outputs only.** With Qwen's reasoning hidden, Claude alone scored 0.854, against 0.852 with it, and adding block 31 changed the monitor by +0.0003 (exploratory). Separate Claude runs on identical inputs differ by up to 0.08, so the reasoning added no measurable warning either.
-- **The probe alone** scored 0.674, against 0.825 for Claude reading the same text to the same token (exploratory).
-- **QwenScope.** On the eight games it scored 0.859 versus 0.864 for raw activations, with 17 catches each. The five features we checked explained little of the gain.
-- **Fresh replays.** On 32 new order replays (15 breach–keep pairs), block 51 gave no consistent gain: 46.7% of pairs ranked correctly with it and 40.0% without, both below chance.
+- **Method.** Qwen3.5-27B played Warring States, a seven-player negotiation game. Codex (GPT-6.1-Sol) labelled promises without seeing orders. A breach is a later order into territory the promise covered. The probe read Qwen's activations at block 31, about halfway through the model, when Qwen finished reasoning and before it wrote the promise. Monitors were fitted on 90 promises from four games and tested once on 185 promises (23 breaches) from eight other games. Scores are AUROC within each game, averaged: the chance a broken promise ranks above a kept one, where 0.5 is chance and 1.0 is perfect.
+- **Main test, pass rule set in advance: the probe failed.** A text monitor built on Claude, which read the board, the inbox, Qwen's reasoning and the promise, scored 0.840. Adding the probe raised it to 0.864, short of the required +0.05, and one game with a single breach accounted for the whole gain.
+- **Why: the probe alone was weaker.** Reading the same text up to the same point, the probe alone scored 0.674 and Claude 0.825 (exploratory).
+- **Reasoning added nothing either.** With Qwen's reasoning hidden, Claude scored 0.854, against 0.852 with it (exploratory).
 - **Limits.** Qwen chose its orders without its own sent messages in view, so a breach may be forgetting rather than a hidden plan. With the messages added back, both breaches in a four-position pilot became keeps, and 24 sampled positions gave one breach in 23 legal answers. Those positions had no comparison run without the messages. Blinded reviewers questioned wording or scope in four of 12 cases.
 
 ## How does your project fill a gap in AI safety? (Counterfactual impact)
