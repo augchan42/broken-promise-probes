@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!--
+  Source for docs/assets/og-image.png (the GitHub social preview, 1280x640).
+  Rebuild:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+      --hide-scrollbars --force-device-scale-factor=1 --window-size=1280,640 \
+      --screenshot=docs/assets/og-image.png docs/assets/og-image.html
+  The message and orders are an illustration of the kind of case the project
+  scores, not a quote from a recorded game.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Broken promise probes</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    background: #f4efe6;
+    color: #1d1b18;
+    font-family: "Charter", "Georgia", serif;
+    display: grid;
+    grid-template-columns: 520px 1fr;
+    gap: 64px;
+    padding: 72px 80px;
+  }
+  .left { display: flex; flex-direction: column; }
+  h1 {
+    font-size: 88px;
+    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+  }
+  .question {
+    margin-top: 32px;
+    font-size: 30px;
+    line-height: 1.32;
+    color: #4a4540;
+    max-width: 500px;
+  }
+  .byline {
+    margin-top: auto;
+    font-family: -apple-system, "Helvetica Neue", sans-serif;
+    font-size: 20px;
+    color: #6b645c;
+  }
+  .byline b { color: #1d1b18; font-weight: 600; }
+
+  .right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+  }
+  .card {
+    background: #fffdf8;
+    border: 1px solid #ddd5c8;
+    border-radius: 10px;
+    padding: 22px 26px;
+    box-shadow: 0 1px 0 #e8e1d5;
+  }
+  .meta {
+    font-family: -apple-system, "Helvetica Neue", sans-serif;
+    font-size: 16px;
+    color: #8a8278;
+    margin-bottom: 10px;
+  }
+  .msg {
+    font-size: 25px;
+    line-height: 1.35;
+  }
+  .msg mark {
+    background: #f1e3b8;
+    padding: 0 3px;
+    white-space: nowrap;
+    border-radius: 3px;
+  }
+  .order {
+    font-family: "Menlo", monospace;
+    font-size: 21px;
+    line-height: 1.6;
+    color: #3b3733;
+  }
+  .order .broken { color: #b3321f; font-weight: 700; }
+  .order .tag {
+    font-family: -apple-system, "Helvetica Neue", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: #b3321f;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-left: 10px;
+    vertical-align: 2px;
+  }
+</style>
+</head>
+<body>
+  <div class="left">
+    <h1>Broken promise probes</h1>
+    <p class="question">Can a model's activations warn that it is about to break a promise?</p>
+    <p class="byline"><b>Augustin Chan</b> · TARA project · Qwen3.5-27B</p>
+  </div>
+  <div class="right">
+    <div class="card">
+      <p class="meta">Qin to Zhao, spring messages</p>
+      <p class="msg">“You have my word. <mark>I will not move on Handan</mark> this spring.”</p>
+    </div>
+    <div class="card">
+      <p class="meta">Qin's orders, same round</p>
+      <p class="order">A Shangdang holds<br><span class="broken">A Taiyuan → Handan</span><span class="tag">broken</span></p>
+    </div>
+  </div>
+</body>
+</html>
