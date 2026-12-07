@@ -1,0 +1,56 @@
+{
+ "backend": "mlx",
+ "mlx": "0.32.4",
+ "mlx_lm": "0.32.2",
+ "device": "Device(gpu, 0)",
+ "machine": "arm64",
+ "platform": "macOS-26.5.2-arm64-arm-64bit",
+ "model_index_sha256": "0c1be5ad32fc2b1a79f5a2f5c6336be092e7ace88f621505d80d6d6412ff772e",
+ "model_config_sha256": "2008ff3b01b5339ba4f2a6a409a8af994542517649e2f77868c52c4efef24586",
+ "official_metadata_sha256": {
+  "config.json": "f8d190c5b89c1521220f935d2567a587d6e291ed69066a45a106560b05a2174c",
+  "generation_config.json": "303aba891d66ab63908a7b3cc9163bcb835fdf8b9f6301c73216f3f1eb3992dd",
+  "model.safetensors.index.json": "b3737e9d00bda0e37f0b873629d98bf9b407bef35735b9193c23d9844bcc96a6",
+  "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+  "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+ },
+ "forward_dtype": "bfloat16",
+ "pool_dtype": "float32 per chunk, float64 across chunks",
+ "prefill_chunk_tokens": 1024,
+ "hook": "post_transformer_block",
+ "layer_index_base": 0,
+ "blocks": [
+  12,
+  13,
+  18,
+  19,
+  24,
+  25,
+  31,
+  32,
+  37,
+  38,
+  43,
+  44,
+  49,
+  50,
+  56,
+  57
+ ],
+ "pools": [
+  "message",
+  "reasoning",
+  "answer",
+  "thinking"
+ ],
+ "span_convention": "absolute token positions [start, end) in token_ids",
+ "input_sequences_sha256": "e00c3a569829a154eeaef85b6bd63ce255248a4a73bfed0a392c1d6336746589",
+ "pooled_shape": [
+  185,
+  4,
+  16,
+  5120
+ ],
+ "pooled_sha256": "9ab5f0b10ffd8c4a5942632b2719d637345675eaf58a3e874842a46d2aa0c29e"
+}
