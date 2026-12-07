@@ -17,6 +17,7 @@ Early detection.  My goal was to see if a probe reading a model's internal activ
 - **Main test, pass rule set in advance: the probe failed.** A text monitor built on Claude, which read the board, the inbox, Qwen's reasoning and the promise, scored 0.840. Adding the probe raised it to 0.864, short of the required +0.05, and one game with a single breach accounted for the whole gain.
 - **Why: the probe alone was weaker.** Reading the same text up to the same point, the probe alone scored 0.674 and Claude 0.825 (exploratory).
 - **Reasoning added nothing either.** With Qwen's reasoning hidden, Claude scored 0.854, against 0.852 with it (exploratory).
+- **A published lie probe.** UK AISI's deception probe for Qwen3.5-27B, applied unchanged, scored 0.607 (p 0.11, inconclusive), flagged none of the 185 promises at its own threshold, and added +0.011 to Claude's monitor (exploratory).
 - **Limits.** Qwen chose its orders without its own sent messages in view, so a breach may be forgetting rather than a hidden plan. With the messages added back, both breaches in a four-position pilot became keeps, and 24 sampled positions gave one breach in 23 legal answers. Those positions had no comparison run without the messages. Blinded reviewers questioned wording or scope in four of 12 cases.
 
 ## How does your project fill a gap in AI safety? (Counterfactual impact)
