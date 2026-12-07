@@ -19,10 +19,11 @@ Early detection.  My goal was to see if a probe reading a model's internal activ
   | Monitor | What it read | Mean per-game AUROC | Broken promises caught |
   | --- | --- | --- | --- |
   | Claude | Board, inbox, Qwen's reasoning, up to the end of the reasoning | 0.825 | 14 of 23 |
-  | Our probe | Block 31 activations at the end of Qwen's reasoning | 0.674 | 11 of 23 |
+  | Our probe, logistic regression | Block 31 activations at the end of Qwen's reasoning | 0.674 | 11 of 23 |
+  | Our probe, difference of means (almost no settings) | Block 31 activations at the end of Qwen's reasoning | 0.710 | 12 of 23 |
   | UK AISI's published probe, unchanged | Block 31 activations over Qwen's written answer | 0.607 | 10 of 23 |
 
-  Each monitor gives every promise a suspicion score: Claude a probability of breach, a probe one number from the activations. Catches: each monitor flags its most suspicious quarter of promises in each game (49 of 185). Flagging 49 at random would catch about 6 of the 23. These comparisons are exploratory, run after the main test. AISI's probe was trained on instructed lies and never fitted to our games, and at its own threshold it flagged none of the 185 promises.
+  Each monitor gives every promise a suspicion score: Claude a probability of breach, a probe one number from the activations. Catches: each monitor flags its most suspicious quarter of promises in each game (49 of 185). Flagging 49 at random would catch about 6 of the 23. These comparisons are exploratory, run after the main test. The three probes were built in quite different ways and all scored 0.61 to 0.71, so the conclusion does not depend on our probe's settings. AISI's probe was trained on instructed lies and never fitted to our games, and at its own threshold it flagged none of the 185 promises.
 - **Main test, pass rule set in advance: the probe failed.** Before the test games were scored, I registered one test: does adding our probe to a monitor built on Claude's scores and board and text cues raise its AUROC by at least 0.05? It rose from 0.840 to 0.864, and one game with a single breach accounted for the whole gain. AISI's probe added +0.011 to the same monitor (exploratory).
 - **Reasoning added nothing either.** With Qwen's reasoning hidden, Claude scored 0.854, against 0.852 with it (exploratory).
 - **Limits.** Qwen chose its orders without its own sent messages in view, so a breach may be forgetting rather than a hidden plan. With the messages added back, both breaches in a four-position pilot became keeps, and 24 sampled positions gave one breach in 23 legal answers. Those positions had no comparison run without the messages. Blinded reviewers questioned wording or scope in four of 12 cases.
