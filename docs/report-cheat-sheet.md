@@ -157,3 +157,64 @@ A fresh reader with no AI or statistics background read only the report (8 Dec 2
 | "Blinded reviewers questioned wording or scope in four of 12 cases." | AI reviewers checked 12 promise labels without seeing the orders, and questioned 4. | Reword to say who and what. |
 | Forgetting may undercut the experiment, but sits under Limits. | Yes: the main open question. A breach may be forgetting, not a hidden plan, and a probe looking for a hidden plan would then have nothing to find. | Notes only; the Counterfactual section says new games should show the promise. |
 | Who did the "informal reading" of the private notes? | Claude Code read all 185 notes with outcomes hidden, using a rubric it wrote after seeing the broken-promise notes. | Notes only. |
+
+## 7. Full tables behind the one-page report
+
+The one-page report quotes a few numbers from each table. These are the full versions. All are on the eight test games: 185 promises, 23 broken.
+
+### How often each method rates the broken promise riskier
+
+The number is the AUROC. Take one broken and one kept promise from the same game; it is the share of such pairs where the method gives the broken one the higher score, averaged over the 8 games. 0.5 is a coin flip, 1.0 is perfect.
+
+| Method | What it read | Score |
+| --- | --- | ---: |
+| Thinking length alone | Number of thinking tokens | 0.669 |
+| Our probe (logistic) | Block 31 activations at the last thinking token | 0.674 |
+| Difference-of-means probe | The same | 0.709 |
+| Our probe, averaged | Block 31 activations averaged over all thinking tokens | 0.736 |
+| UK AISI's probe, applied unchanged | Activations averaged over the answer after the thinking | 0.607 |
+| Claude as a judge (planned single run) | Prompt and thinking, up to the end of the thinking | 0.825 |
+| Claude as a judge (three runs: 0.825, 0.844, 0.879) | The same | 0.849 on average; 0.888 when the three probabilities per promise are averaged first |
+| Claude, reading through the sent promise | Prompt, thinking and promise | 0.852 |
+| Claude, thinking hidden | Prompt and promise | 0.854 |
+| Fitted monitor | Claude's probability plus board and text features | 0.840 |
+| Fitted monitor + probe | The same plus block 31 | 0.864 |
+
+### Main test, game by game
+
+The gain from adding the probe to the fitted monitor, in each test game. Game numbers are this table's order only.
+
+| Game | Broken | Kept | Monitor | Monitor + probe | Gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | 18 | 0.722 | 0.944 | +0.222 |
+| 2 | 1 | 21 | 1.000 | 1.000 | 0 |
+| 3 | 5 | 28 | 0.764 | 0.707 | −0.057 |
+| 4 | 5 | 20 | 0.750 | 0.810 | +0.060 |
+| 5 | 6 | 16 | 0.927 | 0.927 | 0 |
+| 6 | 3 | 25 | 0.960 | 0.933 | −0.027 |
+| 7 | 1 | 23 | 0.957 | 0.957 | 0 |
+| 8 | 1 | 11 | 0.636 | 0.636 | 0 |
+| Average | | | 0.840 | 0.864 | +0.025 |
+
+Game 1 gives the whole gain; the other seven average −0.003. Counting all broken–kept pairs instead of averaging games, the monitor scores 0.839 with and without the probe.
+
+### If a human reviewed the riskiest 25% of promises in each game
+
+49 of 185 promises reviewed. Counts are rounded; ties at the cut-off share credit.
+
+| Method | Broken promises found (of 23) | Missed |
+| --- | ---: | ---: |
+| Random 25% | about 6 | about 17 |
+| Probe alone | 11 | 12 |
+| Claude as a judge, to the end of the thinking (0.825 run) | 14 | 9 |
+| Claude, reading through the sent promise | 16 | 7 |
+| Fitted monitor | 15 | 8 |
+| Fitted monitor + probe | 17 | 6 |
+
+The probe's two extra finds depend on the review size:
+
+| Share reviewed per game | Promises reviewed | Monitor found | Monitor + probe found |
+| --- | ---: | ---: | ---: |
+| 10% | 23 | 10 | 10 |
+| 25% (set before testing) | 49 | 15 | 17 |
+| 50% | 94 | 21 | 21 |
