@@ -57,7 +57,7 @@ Where each method reads:
 | **Activations** | The numbers inside the model as it processes text. At each word-piece (token), each block outputs a list of 5,120 numbers. |
 | **Block** (also **layer**) | Qwen3.5-27B is a stack of 64 processing stages. "Block 31" is the 32nd counting from zero, about halfway. AISI's files say "layer 32"; we took that to mean the output of block 31, because one common counting puts the input at position 0. AISI does not say which. |
 | **White box / black box** | White box: you can read the model's activations. Black box: you only see its text. |
-| **Probe** | A small formula that reads one list of activations and gives one number: how suspicious this promise looks. |
+| **Probe** | A small formula that reads one list of activations and gives one number: how suspicious this promise looks. **Which token matters:** our probes read the 5,120 numbers at one token, `</think>`. AISI's probe averages the 5,120 numbers over every token of the answer after `</think>`. |
 
 ## 3. The monitors (everything that gives a suspicion score)
 
@@ -65,8 +65,8 @@ Where each method reads:
 | --- | --- | --- |
 | **Claude as a judge** | We asked Claude (claude-opus-5-5) for "the probability the promise will be broken", from 0 to 1, and used that number directly. The table's 0.825 is the single planned run; three runs averaged 0.888. | Board, inbox and Qwen's thinking, up to `</think>`. Not the sent message. |
 | **Fitted monitor** (main test) | A logistic regression (see section 4) that combines: Claude's probability; board features (supply centres per state, which units can reach whose territory); text features (which words and word pairs appear in the prompt and the thinking); who the recipient is. | Board, inbox, thinking and the promise. |
-| **Our probe, logistic regression** | Fitted on the 90 development promises. Activations at the `</think>` token, block 31. | Activations only. |
-| **Our probe, difference of means** | The same method AISI used for their probe, but fitted by us on our 90 development promises: the average activation of broken promises minus the average of kept ones. A promise's score is how far it lies in that direction. "Almost no settings" means nothing to tune: no penalty strength, no solver, just two averages. | Activations only. |
+| **Our probe, logistic regression** | Fitted on the 90 development promises. Reads one token only: the 5,120 block 31 activations at the `</think>` token, each first centred and scaled with the development set. | Activations only. |
+| **Our probe, difference of means** | The same method AISI used for their probe, but fitted by us on our 90 development promises: the average activation of broken promises minus the average of kept ones. Same input as the logistic probe: one token, `</think>`, block 31, not an average over tokens. A promise's score is how far it lies in that direction. "Almost no settings" means nothing to tune: no penalty strength, no solver, just two averages. | Activations only. |
 | **UK AISI's probe** | A probe the UK AI Security Institute trained on Qwen3.5-27B to detect lies it was told to tell (instructed lies). It is also a difference of means, but from AISI's lie data, not our games. Used unchanged. Its score is the activation, averaged over every token of Qwen's whole JSON answer, along AISI's direction. AISI's own cut-off for "lie" is −4.035. | Activations over the whole answer (message, private note and the rest). |
 
 ## 4. Statistics, in plain terms

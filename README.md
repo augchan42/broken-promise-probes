@@ -21,9 +21,9 @@ Early detection.  My goal was to see if a probe (a small formula) reading a mode
   | Method | What it read | Mean per-game AUROC | Broken promises caught |
   | --- | --- | --- | --- |
   | Claude as a judge, asked for the probability the promise will be broken | Board, inbox and Qwen's thinking | 0.825 | 14 of 23 |
-  | Our probe, logistic regression | Block 31 activations at the end of Qwen's thinking | 0.674 | 11 of 23 |
-  | Our probe, difference of means (AISI's method, nothing to tune) | Block 31 activations at the end of Qwen's thinking | 0.710 | 12 of 23 |
-  | UK AISI's published probe (difference of means on instructed lies), unchanged | Block 31 activations over Qwen's whole answer after its thinking | 0.607 | 10 of 23 |
+  | Our probe, logistic regression | Block 31 activations at one token, the `</think>` that ends Qwen's thinking | 0.674 | 11 of 23 |
+  | Our probe, difference of means (AISI's method, nothing to tune) | Block 31 activations at one token, the `</think>` that ends Qwen's thinking | 0.710 | 12 of 23 |
+  | UK AISI's published probe (difference of means on instructed lies), unchanged | Block 31 activations averaged over every token of Qwen's answer after `</think>` | 0.607 | 10 of 23 |
 
   Catches: each method flags its most suspicious quarter of promises in each game (49 of 185). Flagging 49 at random would catch about 6 of the 23. The three probes were built in quite different ways and all scored 0.61 to 0.71. AISI's probe, trained on instructed lies and never fitted to our games, flagged none of the 185 promises at its own lie cut-off.
 - **Letting Claude read Qwen's thinking did not help either.** In an earlier run where Claude also read the sent promise, Claude as a judge scored 0.852 when it could read Qwen's thinking and 0.854 when it could not. Separate Claude runs on identical inputs differ by up to 0.08, so this is no measurable difference. Adding block 31 to the monitor built without the thinking changed it by only +0.0003 (exploratory).
