@@ -42,6 +42,7 @@ I found no earlier study that combined spontaneous promises, breach labels from 
 - [What we learned](docs/learnings.md) · [Bibliography](docs/feedback/2026-11-15-presentation-bibliography.md)
 - [UK AISI probe applied unchanged to the eight games](analysis/exploratory/2026-12-07-aisi-probe-eight-games/README.md)
 - Exploratory checks on 8 Dec: [probes on the thinking average](analysis/exploratory/2026-12-08-thinking-average-probes/README.md) · [more training data and thinking length](analysis/exploratory/2026-12-08-more-training-and-length/README.md)
+- [Side pilot: reading who owns a territory from Qwen's activations](analysis/results/herrmann-board-pilot/README.md), motivated by Daniel Herrmann's talk Radical AI Interpretability (HKU AI & Humanities workshop 2026): https://augchan42.github.io/hku-ai-humanities-workshop-2026/#talk/herrmann
 - Chen et al., Reasoning Models Don't Always Say What They Think: https://arxiv.org/abs/2505.05410
 - Goldowsky-Dill et al., Detecting Strategic Deception Using Linear Probes: https://arxiv.org/abs/2502.03407
 - Parrack, Attubato and Heimersheim, Benchmarking Deception Probes via Black-to-White Performance Boosts (adding probe scores to a Claude monitor gained +0.017 to +0.046 AUROC): https://arxiv.org/abs/2507.12691
