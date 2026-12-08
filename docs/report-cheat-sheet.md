@@ -69,6 +69,19 @@ Where each method reads:
 | **Our probe, difference of means** | The same method AISI used for their probe, but fitted by us on our 90 development promises: the average activation of broken promises minus the average of kept ones. Same input as the logistic probe: one token, `</think>`, block 31, not an average over tokens. A promise's score is how far it lies in that direction. "Almost no settings" means nothing to tune: no penalty strength, no solver, just two averages. | Activations only. |
 | **UK AISI's probe** | A probe the UK AI Security Institute trained on Qwen3.5-27B to detect lies it was told to tell (instructed lies). It is also a difference of means, but from AISI's lie data, not our games. Used unchanged. Its score is the activation, averaged over every token of Qwen's whole JSON answer, along AISI's direction. AISI's own cut-off for "lie" is −4.035. | Activations over the whole answer (message, private note and the rest). |
 
+### Why one token, and what the average gave
+
+Our probes read the `</think>` token for two reasons. It is the last point before Qwen writes its message, so a warning there comes in time. And at each token, attention lets every block draw on all earlier tokens, so `</think>` is the one place that has had access to the whole prompt and all the thinking. Access is not the same as content, though: the model may not carry a plan forward to that token.
+
+We had not tried the other common choice, the average over every thinking token. We ran it on 8 Dec as an exploratory check ([results](../analysis/exploratory/2026-12-08-thinking-average-probes/README.md)). Block 31, same probes, same settings:
+
+| Probe | At `</think>` | Thinking average |
+| --- | --- | --- |
+| Logistic regression | 0.674 | 0.736 |
+| Difference of means | 0.709 | 0.734 |
+
+The average was higher, but both 95% intervals for the change include zero, so with 8 games this is no measurable difference. Added to the fitted monitor (0.840), the averaged logistic probe gave +0.006, less than the single-token +0.025. Claude as a judge still scores higher than either probe. The conclusion does not change.
+
 ## 4. Statistics, in plain terms
 
 | Term | Plain meaning | How to read the numbers |
