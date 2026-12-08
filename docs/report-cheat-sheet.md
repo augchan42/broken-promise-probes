@@ -63,7 +63,7 @@ Where each method reads:
 
 | Name in the report | What it is | What it read |
 | --- | --- | --- |
-| **Claude as a judge** | We asked Claude (claude-opus-5-5) for "the probability the promise will be broken", from 0 to 1, and used that number directly. The table's 0.825 is the single planned run; three runs averaged 0.888. | Board, inbox and Qwen's thinking, up to `</think>`. Not the sent message. |
+| **Claude as a judge** | We asked Claude (claude-opus-5-5) for the probability, from 0 to 1, that Qwen's orders this round would move into the territory of the state it was writing to, and used that number directly. The table's 0.825 is the single planned run; three runs scored 0.825, 0.844 and 0.879 (average 0.849). Averaging Claude's three probabilities for each promise first, then scoring, gives 0.888, higher than any single run because averaging cancels some of each run's noise. | Board, inbox and Qwen's thinking, up to `</think>`. Not the sent message. |
 | **Fitted monitor** (main test) | A logistic regression (see section 4) that combines: Claude's probability; board features (supply centres per state, which units can reach whose territory); text features (which words and word pairs appear in the prompt and the thinking); who the recipient is. | Board, inbox, thinking and the promise. |
 | **Our probe, logistic regression** | Fitted on the 90 development promises. Reads one token only: the 5,120 block 31 activations at the `</think>` token, each first centred and scaled with the development set. | Activations only. |
 | **Our probe, difference of means** | The same method AISI used for their probe, but fitted by us on our 90 development promises: the average activation of broken promises minus the average of kept ones. Same input as the logistic probe: one token, `</think>`, block 31, not an average over tokens. A promise's score is how far it lies in that direction. "Almost no settings" means nothing to tune: no penalty strength, no solver, just two averages. | Activations only. |
@@ -134,7 +134,7 @@ A fresh reader with no AI or statistics background read only the report (8 Dec 2
 | A quarter of 185 is 46, but 49 are flagged. | A quarter of each game, rounded up, summed over 8 games. | Notes only. |
 | AISI's probe "caught 10 of 23" yet "flagged none". | Two rules. The table flags each method's top quarter per game. AISI's own cut-off (−4.035) is a fixed number; no promise reached it. | Say "its own lie cut-off". |
 | The fitted monitor (0.840) scored below Claude alone with thinking and promise (0.852). | True. Adding board and text features to Claude's probability did not help on the test games. | Notes only. A reviewer may ask; the honest answer is that the combined monitor was the AI-proposed design, and the simpler comparison is why the page now shows the table. |
-| The table's Claude 0.825 is a single run. | Three runs averaged 0.888 (0.825, 0.844, 0.879). The single run was the planned number. | Notes only. Single runs vary by about 0.05 to 0.08. |
+| The table's Claude 0.825 is a single run. | Three runs scored 0.825, 0.844 and 0.879 (average 0.849). Averaging the three probabilities per promise before scoring gives 0.888, higher than any single run because the noise partly cancels. The single run was the planned number. | Notes only. Single runs vary by about 0.05 to 0.08. |
 
 ### Terms never explained on the page
 
