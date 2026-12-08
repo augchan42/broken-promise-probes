@@ -5,6 +5,7 @@ Does reading a negotiating model's activations help predict which of its promise
 ## What catastrophic AI risk is your project directed towards solving? (Scale of risk)
 
 My project addresses the harm of AIs deceiving or acting against the people overseeing them, or losing control of agents making high-stakes decisions.
+
 The scale of risk is potentially global and catastrophic as we give AIs more and more consequential decisions to manage.
 
 ## How did your project aim to reduce this risk? (Theory of change)
