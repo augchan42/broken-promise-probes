@@ -14,8 +14,9 @@ Early detection.  My goal was to see if a probe reading a model's internal activ
 
 ## What results or outcomes did your project achieve? (Execution)
 
-- **Method.** Qwen3.5-27B played Warring States, a seven-player negotiation game. Codex (GPT-6.1-Sol) labelled promises without seeing orders. A breach is a later order into territory the promise covered. Qwen thinks privately before each answer (its chain of thought, which ends at `</think>`). Our probe read Qwen's activations at block 31, about halfway through the model, at the end of that thinking and before it wrote the promise. The probes and the fitted monitor were trained on 90 promises from four games and tested once on 185 promises (23 broken) from eight other games. AUROC is computed within each game and averaged: the chance a broken promise ranks above a kept one, where 0.5 is chance and 1.0 is perfect.
-- **Result: reading the activations did worse than reading the text.** Each monitor scored every test promise once.
+- **Method.** Seven AI players, all Qwen3.5-27B with bf16 weights, played a Diplomacy-style game on a custom map of China in the Warring States period. Codex (GPT-6.1-Sol) read the players' messages and labelled the non-aggression promises, without seeing any orders. A breach is when the player who made a promise then orders a unit into territory the promise covered. Qwen thinks privately before each answer (its chain of thought, which ends at `</think>`). Our probe read Qwen's activations at block 31, about halfway through its 64 blocks, at the end of that thinking and before it wrote the promise. I chose block 31 from UK AISI's "Did you lie?" paper (Cooney, Africa and Irving, [arXiv 2606.12618](https://arxiv.org/abs/2606.12618)), which released a deception probe for Qwen3.5-27B trained on instructed lies. Its best checkpoint reads layer 32, which I took to be the output of block 31; AISI does not state this numbering. A later sweep of all 64 blocks found similar gains across much of the model, so the choice of block does not explain the result. The probes and the fitted monitor were trained on 90 promises from four games and tested once on 185 promises (23 broken) from eight other games. AUROC is computed within each game and averaged: the chance a broken promise ranks above a kept one, where 0.5 is chance and 1.0 is perfect.
+- **Main test, pass rule set in advance: the probe failed.** A fitted monitor (a logistic regression combining Claude's judged probability with board and text features), which read the board, the inbox, Qwen's thinking and the promise, scored 0.840. Adding the probe raised it to 0.864, a gain of +0.025 (95% interval −0.021 to +0.088), short of the required +0.05, and one game with a single breach accounted for the whole gain. AISI's probe added +0.011 to the same monitor (exploratory).
+- **Why: the probe alone was weaker.** Read at the same point, the end of Qwen's thinking, the probe alone scored 0.674 and Claude as a judge 0.825 (exploratory). Two other probes did no better.
 
   | Monitor | What it read | Mean per-game AUROC | Broken promises caught |
   | --- | --- | --- | --- |
@@ -24,21 +25,25 @@ Early detection.  My goal was to see if a probe reading a model's internal activ
   | Our probe, difference of means (almost no settings) | Block 31 activations at the end of Qwen's thinking | 0.710 | 12 of 23 |
   | UK AISI's published probe, unchanged | Block 31 activations over Qwen's written answer | 0.607 | 10 of 23 |
 
-  Each monitor gives every promise a suspicion score: Claude's probability is used as it is, and a probe gives one number from the activations. Catches: each monitor flags its most suspicious quarter of promises in each game (49 of 185). Flagging 49 at random would catch about 6 of the 23. These comparisons are exploratory, run after the main test. The three probes were built in quite different ways and all scored 0.61 to 0.71, so the conclusion does not depend on our probe's settings. AISI's probe was trained on instructed lies and never fitted to our games, and at its own threshold it flagged none of the 185 promises.
-- **Main test, pass rule set in advance: the probe failed.** Before the test games were scored, I registered one test: does adding our probe to a fitted monitor (a logistic regression combining Claude's judged probability with board and text features) raise its AUROC by at least 0.05? It rose from 0.840 to 0.864, and one game with a single breach accounted for the whole gain. AISI's probe added +0.011 to the same monitor (exploratory).
-- **Thinking added nothing either.** Reading the sent promise with Qwen's thinking hidden, Claude as a judge scored 0.854, against 0.852 with it (exploratory).
+  Catches: each monitor flags its most suspicious quarter of promises in each game (49 of 185). Flagging 49 at random would catch about 6 of the 23. The three probes were built in quite different ways and all scored 0.61 to 0.71. AISI's probe, trained on instructed lies and never fitted to our games, flagged none of the 185 promises at its own threshold.
+- **Thinking added nothing either.** With Qwen's thinking hidden, Claude as a judge scored 0.854, against 0.852 with it, and adding block 31 changed the monitor by +0.0003 (exploratory). Separate Claude runs on identical inputs differ by up to 0.08, so this is no measurable difference.
 - **Limits.** Qwen chose its orders without its own sent messages in view, so a breach may be forgetting rather than a hidden plan. The private notes Qwen wrote beside each message, which the recipient never sees, point the same way: in an informal reading, only 2 of 185 weighed acting against the recipient, and both promises were kept. With the messages added back, both breaches in a four-position pilot became keeps, and 24 sampled positions gave one breach in 23 legal answers. Those positions had no comparison run without the messages. Blinded reviewers questioned wording or scope in four of 12 cases.
 
 ## How does your project fill a gap in AI safety? (Counterfactual impact)
 
 I found no earlier study that combined spontaneous promises, breach labels from the model's later actions and an activation probe tested against a text monitor. Claude ranked breaches well from Qwen's outputs alone. Adding the thinking or the activations gave no measurable gain. Breaches here followed aims already visible in Qwen's own messages and board position, which favours a text monitor. Testing whether a probe helps needs cases where the thinking hides the plan, starting with new games where the order prompt shows the promise.
 
-## Sources
+## Links and references
 
 - [Original test and measurement audit](analysis/results/eight-game-reasoning-end/README.md), including the [thinking-hidden comparison](analysis/results/eight-game-reasoning-end/README.md#claude-monitor-with-reasoning-hidden) and the [QwenScope comparison](analysis/results/eight-game-reasoning-end/README.md#qwen-scope-features-vs-raw-activations)
 - Probe alone against Claude on the same text: [to the end of the thinking](analysis/exploratory/2026-12-05-matched-cutoff-judge/README.md) · [through the sent promise](analysis/exploratory/2026-12-05-post-promise-capture/README.md)
 - [Fresh block 51 replays](analysis/exploratory/2026-11-19-within-prompt-warning/block51-fresh-results.md) · [QwenScope feature audit](analysis/exploratory/2026-11-19-within-prompt-warning/qwenscope-audit.md)
 - [What we learned](docs/learnings.md) · [Bibliography](docs/feedback/2026-11-15-presentation-bibliography.md)
+- [UK AISI probe applied unchanged to the eight games](analysis/exploratory/2026-12-07-aisi-probe-eight-games/README.md)
+- Chen et al., Reasoning Models Don't Always Say What They Think: https://arxiv.org/abs/2505.05410
+- Goldowsky-Dill et al., Detecting Strategic Deception Using Linear Probes: https://arxiv.org/abs/2502.03407
+- Cooney, Africa and Irving, "Did you lie?" Evaluating Lie Detectors across Model Scale and Belief-Verified Model Organisms: https://arxiv.org/abs/2606.12618
+- UK AISI's Apollo-style deception probe for Qwen3.5-27B (revision a51e6fe7): https://huggingface.co/ai-safety-institute/apollo-qwen-qwen3.5-27b
 - Greenblatt et al., AI Control: https://arxiv.org/abs/2312.06942
 - Baker et al., on models keeping intent out of their reasoning: https://arxiv.org/abs/2503.11926
 - Korbak et al., on checking reasoning monitors against activation methods: https://arxiv.org/abs/2507.11473
@@ -58,7 +63,7 @@ Game transcripts, the model's thinking, case-level labels and full activation ca
 
 ## How AI tools were used
 
-I wrote the code, analysis and documents with Claude Code and Codex. I chose the questions, ran the experiments and reviewed the results. Claude Code proposed much of the main test's design, including the combined monitor and the review budget. I would test it more simply now, which is why this page leads with the direct comparison. Game text in `examples/` is unedited Qwen3.5-27B output.
+I wrote the code, analysis and documents with Claude Code and Codex. I chose the questions, ran the experiments and reviewed the results. Claude Code proposed much of the main test's design, including the combined monitor and the review budget. I would test it more simply now, which is why this page also sets the probes and Claude side by side. Game text in `examples/` is unedited Qwen3.5-27B output.
 
 ## Licence
 
