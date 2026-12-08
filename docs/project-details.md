@@ -144,6 +144,7 @@ The probes need Qwen3.5-27B's own activations, and the [Qwen-Scope sparse autoen
 - `docs/adr/` has the decision records, including [what to explore after the probe failed](../docs/adr/006-exploration-after-the-failed-probe.md), [using a same-model text judge as a baseline](../docs/adr/007-same-model-text-monitor.md) and [how to report catches, false alarms and AUROC](../docs/adr/008-auroc-and-monitoring-metrics.md).
 - `docs/superpowers/` has the test protocols, written before each test was scored.
 - `analysis/results/` has the result write-ups with aggregate numbers and figures.
+- In folder and file names, "reasoning" means Qwen's thinking (its chain of thought before `</think>`). The separate JSON `"reasoning"` field in each answer is a private note that the recipient never sees.
 - `research_notes/` has working notes on the literature. Claims marked unverified were not checked against the source.
 - `analysis/` has the scoring scripts, for reading. They need the private data to run.
 - `tools/player_view_gate/` has a hook for Claude Code, Codex and OpenCode. It blocks a model run until I have read what the model receives. It needs no private data. [Why I wrote it and how to install it](../tools/player_view_gate/README.md).

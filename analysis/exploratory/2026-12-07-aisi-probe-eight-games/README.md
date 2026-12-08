@@ -26,7 +26,7 @@ The probe did not show an association on new games.
 | Tokens | Block 31 | Block 32 |
 | --- | --- | --- |
 | Promise message only | 0.598 (p 0.126) | 0.631 (p 0.060) |
-| Reasoning field only | 0.558 (p 0.251) | 0.591 (p 0.148) |
+| Private note only (the JSON `"reasoning"` field, never sent to the recipient) | 0.558 (p 0.251) | 0.591 (p 0.148) |
 | Thinking (before `</think>`) | 0.692 (p 0.010) | 0.705 (p 0.006) |
 
 The thinking tokens score highest. AISI's scoring rule excludes thinking, and this is one of seven secondary tests, so we read it as a lead for a new pre-registered test, not as a finding.
