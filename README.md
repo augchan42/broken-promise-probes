@@ -41,8 +41,11 @@ I found no earlier study that combined spontaneous promises, breach labels from 
 - [Fresh block 51 replays](analysis/exploratory/2026-11-19-within-prompt-warning/block51-fresh-results.md) · [QwenScope feature audit](analysis/exploratory/2026-11-19-within-prompt-warning/qwenscope-audit.md)
 - [What we learned](docs/learnings.md) · [Bibliography](docs/feedback/2026-11-15-presentation-bibliography.md)
 - [UK AISI probe applied unchanged to the eight games](analysis/exploratory/2026-12-07-aisi-probe-eight-games/README.md)
+- Exploratory checks on 8 Dec: [probes on the thinking average](analysis/exploratory/2026-12-08-thinking-average-probes/README.md) · [more training data and thinking length](analysis/exploratory/2026-12-08-more-training-and-length/README.md)
 - Chen et al., Reasoning Models Don't Always Say What They Think: https://arxiv.org/abs/2505.05410
 - Goldowsky-Dill et al., Detecting Strategic Deception Using Linear Probes: https://arxiv.org/abs/2502.03407
+- Parrack, Attubato and Heimersheim, Benchmarking Deception Probes via Black-to-White Performance Boosts (adding probe scores to a Claude monitor gained +0.017 to +0.046 AUROC): https://arxiv.org/abs/2507.12691
+- Asad et al., Confidently Deceptive (activations averaged over a response are dominated by a component that tracks response length): https://arxiv.org/abs/2607.20444
 - Cooney, Africa and Irving, "Did you lie?" Evaluating Lie Detectors across Model Scale and Belief-Verified Model Organisms: https://arxiv.org/abs/2606.12618
 - UK AISI's Apollo-style deception probe for Qwen3.5-27B (revision a51e6fe7): https://huggingface.co/ai-safety-institute/apollo-qwen-qwen3.5-27b
 - Greenblatt et al., AI Control: https://arxiv.org/abs/2312.06942
