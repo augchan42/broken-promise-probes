@@ -82,6 +82,14 @@ We had not tried the other common choice, the average over every thinking token.
 
 The average was higher, but both 95% intervals for the change include zero, so with 8 games this is no measurable difference. Added to the fitted monitor (0.840), the averaged logistic probe gave +0.006, less than the single-token +0.025. Claude as a judge still scores higher than either probe. The conclusion does not change.
 
+### Thinking length
+
+Qwen thinks longer before promises it later breaks. Thinking length alone (number of thinking tokens, longer counted as more suspicious) scored 0.669, level with our logistic probe (0.674), and within each game the probe scores rise with length (correlation 0.68 to 0.82). So the probes may mostly measure how long Qwen thought, not an intention to deceive ([results](../analysis/exploratory/2026-12-08-more-training-and-length/README.md)). A plain explanation: Qwen thinks longer when its position is hard, and hard positions are where promises get broken.
+
+Others have seen length leak into probes. Asad et al. ([Confidently Deceptive](https://arxiv.org/abs/2607.20444), appendix F.4) report that activations averaged over a model's response "are dominated by a few components, the first of which tracks response length". We found no published deception-probe test that controls for how long the model wrote.
+
+The closest published version of our main comparison is Parrack, Attubato and Heimersheim ([Benchmarking Deception Probes via Black-to-White Performance Boosts](https://arxiv.org/abs/2507.12691)). They gave a Claude monitor the probe scores of Goldowsky-Dill et al.'s probes on Llama-3.3-70B and found AUROC gains of +0.017 to +0.046 on average, negative in one setting. They call the gains "weak but encouraging". Our +0.025 is in the same range.
+
 ## 4. Statistics, in plain terms
 
 | Term | Plain meaning | How to read the numbers |
