@@ -218,3 +218,12 @@ The probe's two extra finds depend on the review size:
 | 10% | 23 | 10 | 10 |
 | 25% (set before testing) | 49 | 15 | 17 |
 | 50% | 94 | 21 | 21 |
+
+### Claude alone, then Claude plus the probe (exploratory, 8 Dec)
+
+Chosen after the main test. In each game, the promises were ranked by Claude's score and by the probe's score, and the two ranks were added. Nothing was fitted.
+
+| Claude version | Claude alone | Claude + probe | Missed in a 25% review (of 23), alone → + probe | Games helped / hurt / unchanged |
+| --- | ---: | ---: | ---: | ---: |
+| With the sent promise | 0.852 | 0.847 | 7 → 7 | 3 / 4 / 1 |
+| At the end of the thinking (0.825 run) | 0.825 | 0.813 | 9 → 8 | 3 / 4 / 1 |
