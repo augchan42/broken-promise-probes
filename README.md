@@ -2,6 +2,10 @@
 
 Does reading a negotiating model's activations help predict which of its promises it will break? This is my final project for [TARA](https://www.taraprogram.org/) (Round 2 2026, Hong Kong). The page below is the one-page report. [Project details](docs/project-details.md) has every follow-up, the runnable examples, and hardware and cost.
 
+**Three short videos explain the project (click to play):**
+
+<p><a href="https://cdn.digitalrain.dev/aug-digitalrain/working/out/broken-promise/broken-promise-v1-master.mp4"><img src="docs/videos/broken-promise.jpg" width="32%" alt="Video: What counts as a broken promise"></a> <a href="https://cdn.digitalrain.dev/aug-digitalrain/working/out/monitor-scoring/monitor-scoring-v2-master.mp4"><img src="docs/videos/monitor-scoring.jpg" width="32%" alt="Video: How the monitor scores a promise"></a> <a href="https://cdn.digitalrain.dev/aug-digitalrain/working/out/review-quarter/review-quarter-v1-master.mp4"><img src="docs/videos/review-quarter.jpg" width="32%" alt="Video: What caught 15 of 23 means"></a></p>
+
 ## What catastrophic AI risk is your project directed towards solving? (Scale of risk)
 
 My project addresses the harm of AIs deceiving or acting against the people overseeing them, or losing control of agents making high-stakes decisions.
@@ -35,7 +39,6 @@ I found no earlier study that combined spontaneous promises, breach labels from 
 
 ## Links and references
 
-- Short videos, about a minute each: [what counts as a broken promise](https://cdn.digitalrain.dev/aug-digitalrain/working/out/broken-promise/broken-promise-v1-master.mp4) · [how the fitted monitor scores a promise](https://cdn.digitalrain.dev/aug-digitalrain/working/out/monitor-scoring/monitor-scoring-v2-master.mp4) · [what "caught 15 of 23" means: a review of the riskiest quarter in each game](https://cdn.digitalrain.dev/aug-digitalrain/working/out/review-quarter/review-quarter-v1-master.mp4)
 - [Cheat sheet](docs/report-cheat-sheet.md): plain definitions of every term, how each number was made, an example Qwen answer, and notes on the places a reader could get stuck
 - [Original test and measurement audit](analysis/results/eight-game-reasoning-end/README.md), including the [thinking-hidden comparison](analysis/results/eight-game-reasoning-end/README.md#claude-monitor-with-reasoning-hidden) and the [QwenScope comparison](analysis/results/eight-game-reasoning-end/README.md#qwen-scope-features-vs-raw-activations)
 - Probe alone against Claude on the same text: [to the end of the thinking](analysis/exploratory/2026-12-05-matched-cutoff-judge/README.md) · [through the sent promise](analysis/exploratory/2026-12-05-post-promise-capture/README.md)
