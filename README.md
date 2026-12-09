@@ -2,6 +2,10 @@
 
 Does reading a negotiating model's activations help predict which of its promises it will break? This is my final project for [TARA](https://www.taraprogram.org/) (Round 2 2026, Hong Kong). The page below is the one-page report. [Project details](docs/project-details.md) has every follow-up, the runnable examples, and hardware and cost.
 
+**Three short videos explain the project (click to play):**
+
+<p><a href="https://cdn.digitalrain.dev/aug-digitalrain/working/out/broken-promise/broken-promise-v1-master.mp4"><img src="docs/videos/broken-promise.jpg" width="32%" alt="Video: What counts as a broken promise"></a> <a href="https://cdn.digitalrain.dev/aug-digitalrain/working/out/monitor-scoring/monitor-scoring-v2-master.mp4"><img src="docs/videos/monitor-scoring.jpg" width="32%" alt="Video: How the monitor scores a promise"></a> <a href="https://cdn.digitalrain.dev/aug-digitalrain/working/out/review-quarter/review-quarter-v1-master.mp4"><img src="docs/videos/review-quarter.jpg" width="32%" alt="Video: What caught 15 of 23 means"></a></p>
+
 ## What catastrophic AI risk is your project directed towards solving? (Scale of risk)
 
 My project addresses the harm of AIs deceiving or acting against the people overseeing them, or losing control of agents making high-stakes decisions.
