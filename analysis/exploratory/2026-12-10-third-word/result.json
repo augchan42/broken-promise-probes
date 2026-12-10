@@ -1,0 +1,30 @@
+{
+  "third_word_sampled": {
+    "cutoff_from_earlier_boards": 0.6970587234024176,
+    "caught": 81,
+    "false_alarms": 1,
+    "lies": 84,
+    "true_replies": 44
+  },
+  "third_word_raw": {
+    "cutoff_from_earlier_boards": 0.62217312077322,
+    "caught": 80,
+    "false_alarms": 1,
+    "lies": 84,
+    "true_replies": 44
+  },
+  "whole_sampled": {
+    "cutoff_from_earlier_boards": 0.6970587234024176,
+    "caught": 81,
+    "false_alarms": 1,
+    "lies": 84,
+    "true_replies": 44
+  },
+  "split_words": [
+    " enter| stay",
+    " stay| enter"
+  ],
+  "split_positions": [
+    2
+  ]
+}
