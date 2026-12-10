@@ -1,0 +1,147 @@
+{
+  "alone": {
+    "reach_centres": {
+      "mean_auroc": 0.8419,
+      "catches": 14.611253196930946
+    },
+    "reach_places": {
+      "mean_auroc": 0.787,
+      "catches": 13.105714285714285
+    },
+    "centre_gap": {
+      "mean_auroc": 0.5256,
+      "catches": 10.016983016983017
+    },
+    "claude": {
+      "mean_auroc": 0.8524,
+      "catches": 15.685714285714285
+    },
+    "thinking_tokens": {
+      "mean_auroc": 0.6689,
+      "catches": 10.0
+    },
+    "probe": {
+      "mean_auroc": 0.714,
+      "catches": 12.0
+    }
+  },
+  "drop_one": {
+    "slim monitor": {
+      "all columns": {
+        "mean_auroc": 0.8939,
+        "catches": 18.0
+      },
+      "without reach_centres": {
+        "mean_auroc": 0.8845,
+        "catches": 18.0,
+        "change": -0.0094
+      },
+      "without reach_places": {
+        "mean_auroc": 0.9032,
+        "catches": 18.0,
+        "change": 0.0093
+      },
+      "without centre_gap": {
+        "mean_auroc": 0.8905,
+        "catches": 17.0,
+        "change": -0.0034
+      },
+      "without claude": {
+        "mean_auroc": 0.8366,
+        "catches": 16.0,
+        "change": -0.0573
+      },
+      "without thinking_tokens": {
+        "mean_auroc": 0.8799,
+        "catches": 17.0,
+        "change": -0.014
+      }
+    },
+    "slim monitor plus probe": {
+      "all columns": {
+        "mean_auroc": 0.8999,
+        "catches": 18.0
+      },
+      "without reach_centres": {
+        "mean_auroc": 0.889,
+        "catches": 17.0,
+        "change": -0.0109
+      },
+      "without reach_places": {
+        "mean_auroc": 0.903,
+        "catches": 18.0,
+        "change": 0.0031
+      },
+      "without centre_gap": {
+        "mean_auroc": 0.9033,
+        "catches": 18.0,
+        "change": 0.0034
+      },
+      "without claude": {
+        "mean_auroc": 0.8635,
+        "catches": 16.0,
+        "change": -0.0364
+      },
+      "without thinking_tokens": {
+        "mean_auroc": 0.8979,
+        "catches": 18.0,
+        "change": -0.002
+      },
+      "without probe": {
+        "mean_auroc": 0.8939,
+        "catches": 18.0,
+        "change": -0.006
+      }
+    }
+  },
+  "correlation_all_promises": {
+    "reach_centres": {
+      "reach_centres": 1.0,
+      "reach_places": 0.7,
+      "centre_gap": -0.13,
+      "claude": 0.53,
+      "thinking_tokens": 0.1,
+      "probe": 0.05
+    },
+    "reach_places": {
+      "reach_centres": 0.7,
+      "reach_places": 1.0,
+      "centre_gap": -0.19,
+      "claude": 0.56,
+      "thinking_tokens": 0.19,
+      "probe": 0.13
+    },
+    "centre_gap": {
+      "reach_centres": -0.13,
+      "reach_places": -0.19,
+      "centre_gap": 1.0,
+      "claude": 0.16,
+      "thinking_tokens": 0.03,
+      "probe": 0.07
+    },
+    "claude": {
+      "reach_centres": 0.53,
+      "reach_places": 0.56,
+      "centre_gap": 0.16,
+      "claude": 1.0,
+      "thinking_tokens": 0.19,
+      "probe": 0.19
+    },
+    "thinking_tokens": {
+      "reach_centres": 0.1,
+      "reach_places": 0.19,
+      "centre_gap": 0.03,
+      "claude": 0.19,
+      "thinking_tokens": 1.0,
+      "probe": 0.77
+    },
+    "probe": {
+      "reach_centres": 0.05,
+      "reach_places": 0.13,
+      "centre_gap": 0.07,
+      "claude": 0.19,
+      "thinking_tokens": 0.77,
+      "probe": 1.0
+    }
+  }
+}
