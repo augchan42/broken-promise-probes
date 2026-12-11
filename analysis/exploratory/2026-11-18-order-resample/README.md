@@ -38,6 +38,10 @@ Read against the protocol: the outcome varies within a fixed situation for most 
 - **Replay bug on the reasoning-limit path** (found in PR #53). When reasoning reaches 8,192 tokens, the generation loop has already fed the last token into the model, and the answer step feeds it again before the forced closing text. This affects the four samples that hit the limit: two from broken cases (one breached, one kept) and two from kept cases (both kept). Without those four, broken cases breached in 16 of 28 samples, kept cases in 0 of 27 valid ones, and the patterns are unchanged: 4 mixed, 1 always broken, 1 always kept, 6 always kept. The four answers have not been regenerated.
 - A varying outcome does not show a plan. A fixed outcome does not show its absence earlier in the round.
 
+## Correction, 11 December 2026
+
+`protocol.md` says the order prompt "holds the board, the messages of the round including the sent promise, and the instructions." That is wrong. It was written on 18 November, before a later check found that no order prompt in the eight games contained Qwen's own sent messages (0 of 965). These reruns used those same saved prompts, so Qwen did not see its sent promise when it wrote its orders. The prompts did include the board and the messages Qwen received. The results above stand as measured; they show what Qwen's orders do when its own promise is missing from the order prompt. `protocol.md` is left as it was written.
+
 ## Files
 
 - `protocol.md`, written before generation.

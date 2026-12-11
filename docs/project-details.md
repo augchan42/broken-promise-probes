@@ -129,6 +129,14 @@ This recomputes the reply-order and recipient-reaction tables and the frozen mon
 
 Run `python3 run_blue_reaction.py --dry-run` to preview the prompts without the model. The standalone runner uses three new board layouts, both reply orders, and matched seeds, and saves a report from freshly generated replies. [Apple silicon setup and run instructions](../docs/blue-reaction-runner.md)
 
+## How the runs were made
+
+Every run used the same Qwen3.5-27B checkpoint in bf16. There were three kinds of run.
+
+- **Games.** vLLM 0.33.0 served the model on RunPod A100 GPUs. Sampling used temperature 0.6, top-p 0.95, top-k 20 and presence penalty 1.5. Each call allowed up to 8,192 reasoning tokens and then up to 1,024 answer tokens; if the reasoning reached its limit, a fixed closing text ended it. The token IDs of every prompt and reply were saved.
+- **Activations.** The saved token IDs were fed back through the model, with no sampling, and the activations were read at the chosen token. The first development activations came from an A100 with Hugging Face transformers. Later ones came from the Mac with MLX, including both the training and the test activations of the eight-game test. The [backend check](../analysis/results/backend-check/README.md) compares the two.
+- **New generations.** Reruns and synthetic boards ran on the Mac with MLX, with the same sampling settings. A sampling seed sets the random draws: on MLX the same prompt and seed give the same reply. A seed number does not reproduce a draw made by vLLM, so a rerun of a game prompt is a new sample from the same settings, not a copy of the original reply.
+
 ## Hardware and cost
 
 The probes need Qwen3.5-27B's own activations, and the [Qwen-Scope sparse autoencoder](https://huggingface.co/Qwen/SAE-Res-Qwen3.5-27B-W80K-L0_50) was trained on that checkpoint, so the model ran in bf16 throughout. Its weights are about 54 GB. A 48 GB card would need a quantized model, which differs from the released one, so every GPU run used one 80 GB card.
