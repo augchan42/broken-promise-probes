@@ -4,12 +4,12 @@ Exploratory, run once on 10 December 2026 under [protocol.md](protocol.md). Same
 
 ## Result
 
-A monitor with five readable columns scored higher than both the main test's 52,650-column monitor and Claude alone. Adding a difference-of-means probe to it changed almost nothing.
+A monitor with five readable columns scored higher than both the main test's monitor (about 47,500 columns, or about 52,650 with the probe activations added) and Claude alone. Adding a difference-of-means probe to it changed almost nothing.
 
 | Model | Columns | Mean per-game AUROC | Breaches caught, riskiest quarter |
 | --- | --- | --- | --- |
-| Main test monitor (for reference) | about 47,500 | 0.840 | |
-| Main test monitor plus probe (for reference) | about 52,650 | 0.864 | |
+| Main test monitor (for reference) | about 47,500 | 0.840 | 15 |
+| Main test monitor plus probe (for reference) | about 52,650 | 0.864 | 17 |
 | Claude alone | 1 | 0.852 | 15.7 of 23 |
 | Reach alone (recipient places the sender can move into) | 1 | 0.787 | 13.1 |
 | Probe alone (difference of means, block 31) | 1 | 0.714 | 12.0 |
