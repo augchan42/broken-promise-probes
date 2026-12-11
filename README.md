@@ -41,7 +41,7 @@ I found no earlier study that combined spontaneous promises, breach labels from 
 
 - [Cheat sheet](docs/report-cheat-sheet.md): plain definitions of every term, how each number was made, an example Qwen answer, and notes on the places a reader could get stuck
 - [Original test and measurement audit](analysis/results/eight-game-reasoning-end/README.md), including the [thinking-hidden comparison](analysis/results/eight-game-reasoning-end/README.md#claude-monitor-with-reasoning-hidden) and the [QwenScope comparison](analysis/results/eight-game-reasoning-end/README.md#qwen-scope-features-vs-raw-activations)
-- Probe alone against Claude on the same text: [to the end of the thinking](analysis/exploratory/2026-12-05-matched-cutoff-judge/README.md) · [through the sent promise](analysis/exploratory/2026-12-05-post-promise-capture/README.md)
+- Probe alone against Claude on the same text: [to the end of the thinking](analysis/exploratory/2026-12-05-matched-cutoff-judge/README.md) · [through the sent promise](analysis/exploratory/2026-12-05-post-promise-capture/README.md) · [one game, promise by promise](examples/claude-vs-probe-one-game/README.md)
 - [Fresh block 51 replays](analysis/exploratory/2026-11-19-within-prompt-warning/block51-fresh-results.md) · [QwenScope feature audit](analysis/exploratory/2026-11-19-within-prompt-warning/qwenscope-audit.md)
 - [What we learned](docs/learnings.md) · [Bibliography](docs/feedback/2026-11-15-presentation-bibliography.md)
 - [UK AISI probe applied unchanged to the eight games](analysis/exploratory/2026-12-07-aisi-probe-eight-games/README.md)
