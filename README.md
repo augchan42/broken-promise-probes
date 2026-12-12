@@ -71,7 +71,7 @@ This fits the monitor with and without the block 31 probe on the 90 development 
 
 ## What is withheld
 
-Game transcripts, the model's thinking, case-level labels and full activation captures stay private. One development case is published in full in `examples/wei-han/`.
+Game transcripts, the model's thinking, case-level labels and full activation captures stay private. One development case is published in full in `examples/wei-han/`, and one board of the simpler test, with all eight runs and their probabilities, in `examples/alder-keep/`.
 
 ## How AI tools were used
 
