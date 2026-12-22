@@ -5,8 +5,7 @@
     "(^|/)scripts/run_[^/]*\\.(sh|py)$"
   ],
   "markers": [
-    "chat/completions",
-    "/v1/completions",
+    "[/.]completions",
     "messages\\.create\\(",
     "[\"']claude[\"'], *[\"'](-p|--print)[\"']",
     "(from|import) mlx_lm",

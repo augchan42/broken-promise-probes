@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -53,6 +54,12 @@ class GateTests(unittest.TestCase):
 
     def approve(self, run="run-1"):
         self.quiet(gate.approve, self.root, gate.load_config(self.root), run, "Read it. Go.")
+
+    def test_example_markers_find_an_address_joined_from_parts(self):
+        example = json.loads((SCRIPT.parent / "player-view.example.json").read_text())
+        for text in ("post(url + '/completions')", "URL = '/v1/completions'", "URL = '/v1/chat/completions'",
+                     "client.chat.completions.create(model=m)", "client.completions.create(model=m)"):
+            self.assertTrue(any(re.search(marker, text) for marker in example["markers"]), text)
 
     def test_commands_that_start_no_run_pass(self):
         for command in ("ls -la", "grep -n vllm gpu/run_games.sh", "cat gpu/runner.py", "git add gpu/run_games.sh",
