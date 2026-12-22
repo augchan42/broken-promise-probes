@@ -5,11 +5,15 @@
     "(^|/)scripts/run_[^/]*\\.(sh|py)$"
   ],
   "markers": [
-    "chat/completions",
-    "/v1/completions",
+    "[/.]completions",
     "messages\\.create\\(",
+    "[\"']claude[\"'], *[\"'](-p|--print)[\"']",
     "(from|import) mlx_lm",
     "\\.generate\\("
+  ],
+  "commands": ["^claude( .*)? (-p|--print)( |$)", "^codex( .*)? exec( |$)", "^opencode( .*)? run( |$)"],
+  "prompt_code": [
+    "src/prompts/*.py"
   ],
   "staging_args": ["stage", "--dry-run", "--help", "-h"],
   "not_launch": []
